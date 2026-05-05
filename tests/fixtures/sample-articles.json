@@ -1,0 +1,35 @@
+{
+  "_comment": "Synthetic enriched articles for offline testing of stage 3 (categorize). Each entry mirrors the EnrichedArticle shape.",
+  "articles": [
+    {
+      "url": "https://example.com/posts/acme-agent-2",
+      "title": "Acme launches AcmeAgent 2.0",
+      "source": "rss:https://example.com/feed",
+      "raw_snippet": "Acme today announced AcmeAgent 2.0...",
+      "full_text": "Acme Corp today announced AcmeAgent 2.0, the next major version of its multi-agent orchestration platform. The release adds support for parallel agent execution, a redesigned policy engine, and integration with the Acme Vector Store. Pricing remains usage-based with a free tier for teams of up to five seats. Customers in beta include Foo Industries and Bar Holdings.",
+      "fetched_at": "2026-04-30T14:00:00Z",
+      "enriched_at": "2026-04-30T14:01:00Z",
+      "published_at": "2026-04-30T14:00:00Z"
+    },
+    {
+      "url": "https://example.com/posts/foo-series-b",
+      "title": "Foo Industries closes $40M Series B",
+      "source": "rss:https://example.com/feed",
+      "raw_snippet": "Foo Industries raised $40M led by Bar Capital...",
+      "full_text": "Foo Industries today announced the close of a $40M Series B led by Bar Capital with participation from Baz Ventures and existing investor Quux Partners. The round brings total funding to $62M. CEO Jane Doe said the funds will be used to expand the engineering team and accelerate go-to-market in Europe.",
+      "fetched_at": "2026-04-29T09:30:00Z",
+      "enriched_at": "2026-04-29T09:31:00Z",
+      "published_at": "2026-04-29T09:30:00Z"
+    },
+    {
+      "url": "https://example.com/posts/pricing-change",
+      "title": "Why we changed our pricing",
+      "source": "rss:https://example.com/feed",
+      "raw_snippet": "A long-form post on the team's recent move...",
+      "full_text": "We recently moved from per-seat pricing to a usage-based model. Here's why, what we learned, and what we'd do differently. The decision was driven by feedback from our largest customers, who told us that per-seat pricing was creating perverse incentives around limiting access internally.",
+      "fetched_at": "2026-04-28T16:00:00Z",
+      "enriched_at": "2026-04-28T16:01:00Z",
+      "published_at": "2026-04-28T16:00:00Z"
+    }
+  ]
+}

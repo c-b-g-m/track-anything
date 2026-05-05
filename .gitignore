@@ -1,0 +1,59 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Per-user configs (you copy *.example.yaml to *.yaml and edit)
+shared/sources.yaml
+shared/themes.yaml
+shared/output.yaml
+
+# Pipeline state
+state/
+*.state.json
+processed_urls.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / TypeScript
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.turbo/
+.npm/
+.yarn/
+.pnp.*
+coverage/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Vercel
+.vercel

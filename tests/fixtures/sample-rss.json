@@ -1,0 +1,24 @@
+{
+  "_comment": "Synthetic RSS feed entries for offline testing of stage 1 (discover). Use these in unit tests so you don't hit the network.",
+  "feed_url": "https://example.com/feed",
+  "entries": [
+    {
+      "title": "Acme launches AcmeAgent 2.0",
+      "link": "https://example.com/posts/acme-agent-2",
+      "summary": "Acme today announced AcmeAgent 2.0, a multi-agent orchestration platform aimed at mid-market operations teams.",
+      "published": "2026-04-30T14:00:00Z"
+    },
+    {
+      "title": "Foo Industries closes $40M Series B",
+      "link": "https://example.com/posts/foo-series-b",
+      "summary": "Foo Industries raised $40M led by Bar Capital to scale its platform across North America.",
+      "published": "2026-04-29T09:30:00Z"
+    },
+    {
+      "title": "Why we changed our pricing",
+      "link": "https://example.com/posts/pricing-change",
+      "summary": "A long-form post on the team's recent move from per-seat to usage-based pricing.",
+      "published": "2026-04-28T16:00:00Z"
+    }
+  ]
+}

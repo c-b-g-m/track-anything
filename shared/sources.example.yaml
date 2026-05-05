@@ -1,0 +1,66 @@
+# shared/sources.example.yaml
+#
+# Copy this file to shared/sources.yaml (without .example) and edit.
+# shared/sources.yaml is git-ignored.
+#
+# This file defines what the pipeline ingests in stage 1 (discover).
+# See docs/02-configure-sources.md for guidance.
+
+# ---------------------------------------------------------------
+# RSS feeds — fastest, cheapest, most reliable. Use these first.
+# ---------------------------------------------------------------
+rss_feeds:
+  - url: https://example-blog.com/feed
+    # Optional: only keep feed entries that match at least one keyword
+    keywords:
+      - launch
+      - release
+
+  - url: https://example-news.com/rss
+    # No keywords means: keep everything from this feed
+
+  # Add as many feeds as you want. Most blogs publish RSS — try
+  # appending /feed, /rss, or /atom.xml to the blog URL.
+
+# ---------------------------------------------------------------
+# Search queries — for sources that don't expose RSS, or for
+# topical sweeps across the open web.
+# Requires BRAVE_SEARCH_API_KEY.
+# ---------------------------------------------------------------
+search_queries:
+  - query: "your topic" "modifier"
+    # Optional: restrict to a single site
+    site: ""
+    # Brave freshness: pd (past day), pw (past week), pm (past month)
+    freshness: pw
+
+  - query: "Series A funding" "your vertical"
+    freshness: pd
+
+# ---------------------------------------------------------------
+# LLM web-search fallback — slowest and most expensive option.
+# Only enable if RSS + Brave aren't enough.
+# ---------------------------------------------------------------
+llm_fallback:
+  enabled: false
+  prompts:
+    - "Find recent news from the last 7 days about [your topic]."
+
+# ---------------------------------------------------------------
+# Domain blocklist — domains the pipeline will never scrape or include.
+# ---------------------------------------------------------------
+blocked_domains:
+  - linkedin.com
+  - twitter.com
+  - x.com
+  - reddit.com
+  - medium.com
+
+# ---------------------------------------------------------------
+# Discovery limits
+# ---------------------------------------------------------------
+limits:
+  # Cap how many candidate articles a single run processes
+  max_candidates_per_run: 50
+  # Skip articles older than N days (0 = no age limit)
+  max_article_age_days: 7

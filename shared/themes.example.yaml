@@ -1,0 +1,78 @@
+# shared/themes.example.yaml
+#
+# Copy this file to shared/themes.yaml (without .example) and edit.
+# shared/themes.yaml is git-ignored.
+#
+# This file defines the categorization rubric used in stage 3 (categorize).
+# See docs/03-categorize.md for guidance.
+
+# ---------------------------------------------------------------
+# Themes — categories articles get tagged with.
+# 3-8 themes is the sweet spot. More than 10 and the LLM gets noisy.
+# ---------------------------------------------------------------
+themes:
+  - id: product-launch
+    description: >
+      A vendor announces or releases a new product, major version,
+      or significant feature. Includes betas and limited releases.
+    examples:
+      - "Acme launches AcmeAgent 2.0 with multi-agent orchestration"
+      - "Beta announcement for the new pricing tier"
+
+  - id: funding
+    description: >
+      A company raises capital — Series A through later rounds, or
+      strategic investments. Excludes IPOs.
+    examples:
+      - "Acme closes $40M Series B led by Foo Capital"
+
+  - id: exec-move
+    description: >
+      A senior executive joins, leaves, or changes role at a tracked
+      company. Include CRO, VP Sales, CMO, CEO, CFO, COO, founders.
+    examples:
+      - "Jane Doe joins Acme as Chief Revenue Officer"
+
+  - id: market-analysis
+    description: >
+      Third-party analysis, research report, or industry benchmark
+      that materially changes how the market is understood.
+    examples:
+      - "Foo Research publishes 2026 buyer preferences study"
+
+# ---------------------------------------------------------------
+# Relevance scoring — drops articles below the threshold.
+# ---------------------------------------------------------------
+relevance:
+  threshold: 0.6     # 0.0 to 1.0 — start at 0.6, tune after first week
+
+  rubric: >
+    Score 1.0 if the article is directly about [your topic] and would
+    be worth a busy professional's 2 minutes. Score 0.5 if the article
+    touches the topic but isn't centrally about it. Score 0.0 if the
+    article merely mentions the topic in passing or is fundamentally
+    about something else.
+
+# ---------------------------------------------------------------
+# Entities — what to extract from each article.
+# ---------------------------------------------------------------
+entities:
+  extract:
+    - companies        # any company name mentioned
+    - products         # named products from any company
+    # - people         # uncomment if accuracy of person extraction matters
+
+  # Articles mentioning a watch_list entity are always kept,
+  # even if relevance scoring would otherwise drop them.
+  watch_list:
+    - Acme Corp
+    - Foo Industries
+
+# ---------------------------------------------------------------
+# Model overrides (optional) — leave blank to use defaults.
+# ---------------------------------------------------------------
+model:
+  provider: ""       # anthropic | openai | "" for env-driven default
+  name: ""           # model id, e.g. claude-sonnet-4-6 or gpt-4o-mini
+  max_tokens: 1024
+  temperature: 0.2   # low temp = more consistent categorization

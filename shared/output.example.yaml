@@ -1,0 +1,50 @@
+# shared/output.example.yaml
+#
+# Copy this file to shared/output.yaml (without .example) and edit.
+# shared/output.yaml is git-ignored.
+#
+# This file picks where stage 5 sends the categorized output.
+# See docs/04-choose-your-output.md for guidance.
+
+outputs:
+
+  # ---------------------------------------------------------------
+  # Email digest — push delivery to inbox
+  # Requires an email provider key (see .env.example)
+  # ---------------------------------------------------------------
+  email:
+    enabled: false       # set to true to enable
+
+    frequency: daily     # daily | weekly
+    send_at: "08:00"     # local time of day, used by your scheduler
+
+    recipients:
+      - you@example.com
+
+    template: digest     # digest | per-article | summary-only
+
+    max_items: 15        # cap items per email
+    include_rejected: false  # set true to see what was filtered out (debug)
+
+    subject_template: "Daily tracker — {date}"
+
+  # ---------------------------------------------------------------
+  # Web dashboard — pull access via URL
+  # Runs from implementations/typescript/outputs/dashboard/
+  # Requires Supabase + (recommended) Vercel
+  # ---------------------------------------------------------------
+  dashboard:
+    enabled: false       # set to true to enable
+
+    site_title: "My tracker"
+
+    default_filter:
+      themes: []         # empty = show all
+      relevance_min: 0.6
+      lookback_days: 14
+
+    # Show entity filter chips at the top of the dashboard?
+    show_entity_filter: true
+
+    # Auth — keep this true unless your dashboard is intended to be public
+    require_auth: true
