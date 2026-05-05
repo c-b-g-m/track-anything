@@ -9,9 +9,13 @@ New articles get inserted into Supabase. Returns the list of NEW articles
 """
 
 from __future__ import annotations
+import logging
+from typing import Optional
 from urllib.parse import urlparse, urlunparse, parse_qsl, urlencode
 
 from .categorize import CategorizedArticle
+
+log = logging.getLogger(__name__)
 
 
 def dedupe_and_store(articles: list[CategorizedArticle]) -> list[CategorizedArticle]:
@@ -19,6 +23,9 @@ def dedupe_and_store(articles: list[CategorizedArticle]) -> list[CategorizedArti
     new_articles: list[CategorizedArticle] = []
     for a in articles:
         canonical = _canonicalize_url(a.url)
+        if canonical is None:
+            log.warning("dropping article with non-http(s) URL: %r", a.url)
+            continue
         if _already_seen(canonical):
             continue
         _persist(a, canonical)
@@ -26,9 +33,20 @@ def dedupe_and_store(articles: list[CategorizedArticle]) -> list[CategorizedArti
     return new_articles
 
 
-def _canonicalize_url(url: str) -> str:
-    """Strip www., lowercase scheme+host, drop fragment, drop tracking params."""
+_ALLOWED_SCHEMES = {"http", "https"}
+
+
+def _canonicalize_url(url: str) -> Optional[str]:
+    """Strip www., lowercase scheme+host, drop fragment, drop tracking params.
+
+    Returns None if the URL uses a non-http(s) scheme (e.g., javascript:,
+    data:, file:). A malicious feed item with such a URL must not reach
+    persistence or the digest renderer, where it could surface as an
+    <a href> in an email or dashboard.
+    """
     parsed = urlparse(url)
+    if parsed.scheme.lower() not in _ALLOWED_SCHEMES:
+        return None
     netloc = parsed.netloc.lower()
     if netloc.startswith("www."):
         netloc = netloc[4:]
