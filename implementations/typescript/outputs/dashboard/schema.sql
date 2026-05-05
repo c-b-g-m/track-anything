@@ -61,6 +61,11 @@ create table if not exists pipeline_runs (
     error             text
 );
 
+-- RLS enabled with NO policies. Pipeline writes and dashboard reads
+-- both use SUPABASE_SERVICE_ROLE_KEY (server-side only). Do NOT
+-- expose that key to the browser. See the canonical Python copy of
+-- this file for the full rationale and the alternative (anon-key)
+-- pattern.
 alter table articles enable row level security;
 alter table themes enable row level security;
 alter table entities enable row level security;

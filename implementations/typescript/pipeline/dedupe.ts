@@ -6,12 +6,18 @@
 
 import type { CategorizedArticle } from "./categorize.ts";
 
+const ALLOWED_PROTOCOLS = new Set(["http:", "https:"]);
+
 export async function dedupeAndStore(
   articles: CategorizedArticle[],
 ): Promise<CategorizedArticle[]> {
   const newArticles: CategorizedArticle[] = [];
   for (const a of articles) {
     const canonical = canonicalizeUrl(a.url);
+    if (canonical === null) {
+      console.warn(`dropping article with non-http(s) URL: ${a.url}`);
+      continue;
+    }
     if (await alreadySeen(canonical)) continue;
     await persist(a, canonical);
     newArticles.push(a);
@@ -19,8 +25,21 @@ export async function dedupeAndStore(
   return newArticles;
 }
 
-export function canonicalizeUrl(url: string): string {
-  const u = new URL(url);
+/**
+ * Returns null if the URL uses a non-http(s) protocol (e.g., javascript:,
+ * data:, file:). A malicious feed item with such a URL must not reach
+ * persistence or the digest renderer, where it could surface as an
+ * <a href> in an email or dashboard.
+ */
+export function canonicalizeUrl(url: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (!ALLOWED_PROTOCOLS.has(u.protocol.toLowerCase())) return null;
+
   u.hash = "";
   if (u.hostname.startsWith("www.")) u.hostname = u.hostname.slice(4);
   u.hostname = u.hostname.toLowerCase();

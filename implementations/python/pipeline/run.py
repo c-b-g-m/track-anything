@@ -47,6 +47,14 @@ def main() -> int:
     candidates = discover(sources_config)
     log.info("  %d candidates", len(candidates))
 
+    # Hard cap before downstream stages — protects against a misconfigured
+    # source flooding the pipeline with thousands of items and triggering
+    # an unbounded number of Firecrawl + LLM calls.
+    max_articles = int(os.getenv("MAX_ARTICLES_PER_RUN", "25"))
+    if len(candidates) > max_articles:
+        log.info("  capping at MAX_ARTICLES_PER_RUN=%d", max_articles)
+        candidates = candidates[:max_articles]
+
     log.info("Stage 2: enrich")
     enriched = enrich(candidates)
     log.info("  %d enriched", len(enriched))
