@@ -78,16 +78,27 @@ create table if not exists pipeline_runs (
 -- ----------------------------------------------------------------
 -- Row Level Security
 -- ----------------------------------------------------------------
--- Lock down by default. The dashboard reads through a service-side
--- API route that bypasses RLS using the service_role key.
--- Adjust if you want a public dashboard.
+-- RLS is enabled on every table with NO policies. The pipeline writes
+-- using SUPABASE_SERVICE_ROLE_KEY (bypasses RLS) and the dashboard
+-- reads through server-only Next.js API routes that also use
+-- SUPABASE_SERVICE_ROLE_KEY. Anon and authenticated clients have no
+-- access by default.
+--
+-- Do NOT issue SUPABASE_SERVICE_ROLE_KEY to a browser bundle (no
+-- NEXT_PUBLIC_ prefix). It must stay server-side.
+--
+-- If you want to switch to anon-key client-side reads instead, add
+-- explicit policies here, e.g.:
+--
+--   create policy "public read articles" on articles for select
+--       to anon using (true);
+--
+-- (and the same for themes, entities, article_themes, article_entities)
+-- and update implementations/typescript/outputs/dashboard/README.md
+-- to remove the API-route layer.
 alter table articles enable row level security;
 alter table themes enable row level security;
 alter table entities enable row level security;
 alter table article_themes enable row level security;
 alter table article_entities enable row level security;
 alter table pipeline_runs enable row level security;
-
--- Example: allow authenticated users to read articles.
--- create policy "auth read articles" on articles for select
---     to authenticated using (true);
