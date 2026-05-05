@@ -32,8 +32,17 @@ async function main(): Promise<number> {
   const outputConfig = loadYaml("output.yaml");
 
   console.log("Stage 1: discover");
-  const candidates = await discover(sourcesConfig);
+  let candidates = await discover(sourcesConfig);
   console.log(`  ${candidates.length} candidates`);
+
+  // Hard cap before downstream stages — protects against a misconfigured
+  // source flooding the pipeline with thousands of items and triggering
+  // an unbounded number of Firecrawl + LLM calls.
+  const maxArticles = Number(process.env.MAX_ARTICLES_PER_RUN ?? "25");
+  if (candidates.length > maxArticles) {
+    console.log(`  capping at MAX_ARTICLES_PER_RUN=${maxArticles}`);
+    candidates = candidates.slice(0, maxArticles);
+  }
 
   console.log("Stage 2: enrich");
   const enriched = await enrich(candidates);
